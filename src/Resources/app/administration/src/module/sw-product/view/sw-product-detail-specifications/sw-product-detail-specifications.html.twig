@@ -1,0 +1,25 @@
+{% block sw_product_detail_specifications %}
+    {% parent %}
+
+    {% block wal_product_type_card %}
+        <sw-card
+            position-identifier="wal-product-type"
+            class="sw-product-detail-specification__wal-product-type"
+            :title="$tc('wal.card.specification')"
+            v-if="product"
+        >
+                <sw-number-field
+                    v-model:value="walProductType.productIdFromApi"
+                    :label="$tc('wal.field.productIdFromApi')"
+                    disabled
+                    :digits="0"
+                />
+
+                <sw-text-field
+                    v-model:value="walProductType.productType"
+                    :label="$tc('wal.field.productType')"
+                    :disabled="!acl.can('product.editor')"
+                />
+        </sw-card>
+    {% endblock %}
+{% endblock %}

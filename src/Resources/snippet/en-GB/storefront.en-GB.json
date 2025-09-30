@@ -1,0 +1,9 @@
+{
+    "wal": {
+        "storefront": {
+            "filter": {
+                "productTypeDisplayName": "Product type"
+            }
+        }
+    }
+}

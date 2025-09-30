@@ -1,0 +1,37 @@
+<?xml version="1.0" ?>
+
+<container xmlns="http://symfony.com/schema/dic/services"
+           xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+           xsi:schemaLocation="http://symfony.com/schema/dic/services http://symfony.com/schema/dic/services/services-1.0.xsd">
+
+    <services>
+        <defaults autowire="true" autoconfigure="true" />
+
+        <service id="Wal\ProductTypeSearch\Core\Content\WalProductType\WalProductTypeDefinition">
+            <tag name="shopware.entity.definition" entity="wal_product_type"/>
+        </service>
+        
+        <service id="Wal\ProductTypeSearch\Core\Content\Product\ProductExtension">
+            <tag name="shopware.entity.extension"/>
+        </service>
+
+        <service id="Wal\ProductTypeSearch\Elasticsearch\Product\WalProductEsDecorator"
+                 decorates="Shopware\Elasticsearch\Product\ElasticsearchProductDefinition">
+            <argument type="service"
+                      id="Wal\ProductTypeSearch\Elasticsearch\Product\WalProductEsDecorator.inner"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+
+        <service id="Wal\ProductTypeSearch\Elasticsearch\Admin\Indexer\WalProductAdminSearchIndexerDecorator"
+                 decorates="Shopware\Elasticsearch\Admin\Indexer\ProductAdminSearchIndexer">
+            <argument type="service"
+                      id="Wal\ProductTypeSearch\Elasticsearch\Admin\Indexer\WalProductAdminSearchIndexerDecorator.inner"/>
+            <argument type="service" id="Doctrine\DBAL\Connection"/>
+        </service>
+
+        <service id="Wal\ProductTypeSearch\Core\Content\Product\SalesChannel\Listing\Filter\WalProductTypeListingFilterHandler" />
+
+        <service id="Wal\ProductTypeSearch\Subscriber\ProductListingSubscriber" />
+
+    </services>
+</container>

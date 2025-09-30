@@ -1,0 +1,8 @@
+{
+    "wal": {
+        "searchConfigFields": {
+            "productType": "Produkttyp (ES-Relation)",
+            "productTypeFlat": "Produkttyp (Keyword-Feld)"
+        }
+    }
+}

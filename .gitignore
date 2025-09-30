@@ -1,0 +1,10 @@
+vendor/
+composer.lock
+.DS_Store
+.php-cs-fixer.cache
+.prettierignore
+node_modules/
+package-lock.json
+eslint.config.js
+.stylelintrc.json
+.phpstan.neon

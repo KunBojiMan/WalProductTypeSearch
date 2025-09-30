@@ -1,0 +1,31 @@
+{% block sw_search_bar_item_product %}
+    {% parent %}
+
+    <router-link
+        v-else-if="type === 'wal_product_type'"
+        ref="routerLink"
+        v-slot="{ href, navigate }"
+        :to="{ name: 'sw.product.detail.base', params: { id: item.productId || (item.product && item.product.id) || item.id } }"
+        custom
+    >
+        <a
+            :href="href"
+            class="sw-search-bar-item__link"
+            @click="onClickSearchResult('product', item.productId || (item.product && item.product.id) || item.id) && navigate($event)"
+        >
+            <span class="sw-search-bar-item__label">
+                <sw-highlight-text
+                    :search-term="searchTerm"
+                    :text="item.product && item.product.translated && item.product.translated.name
+                        ? item.product.translated.name
+                        : (item.productType || item.productIdFromApi || item.productId)"
+                />
+                <sw-highlight-text
+                    v-if="item.productType && item.product && item.product.translated && item.product.translated.name"
+                    :search-term="searchTerm"
+                    :text="item.productType"
+                />
+            </span>
+        </a>
+    </router-link>
+{% endblock %}

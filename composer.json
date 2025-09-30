@@ -1,0 +1,44 @@
+{
+    "name": "wal/product-type-search",
+    "description": "wal/product-type-search",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "KunBojiMan (Erwin Walter)"
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Wal\\ProductTypeSearch\\": "src/"
+        }
+    },
+    "require": {
+        "shopware/core": "6.6.9.*",
+        "shopware/administration": "6.6.9.*",
+        "shopware/storefront": "6.6.9.*",
+        "shopware/elasticsearch": "6.6.9.*"
+    },
+    "extra": {
+        "shopware-plugin-class": "Wal\\ProductTypeSearch\\WalProductTypeSearch",
+        "label": {
+            "de-DE": "Wal-Product-Typ Erweiterung",
+            "en-GB": "Wal-Product-Type Extension"
+        }
+    },
+    "scripts": {
+        "cs-lint": "vendor/bin/php-cs-fixer fix . --dry-run --diff -v",
+        "cs-fix": "vendor/bin/php-cs-fixer fix .",
+        "phpstan": "vendor/bin/phpstan analyse -c phpstan.neon src"
+    },
+    "config": {
+        "allow-plugins": {
+            "symfony/runtime": true
+        }
+    },
+    "require-dev": {
+        "phpstan/phpstan": "^1.11",
+        "php-cs-fixer/shim": "^3.87"
+    }
+}

@@ -1,0 +1,11 @@
+<div v-if="displayIsLoading">
+    <sw-skeleton />
+</div>
+
+<template v-else>
+    <sw-card position-identifier="wal-product-type" :title="$tc('wal.card.specification')">
+        <sw-card-section>
+            <p>{{ $tc('wal.text.listHint') }}</p>
+        </sw-card-section>
+    </sw-card>
+</template>

@@ -1,0 +1,34 @@
+{
+    "wal": {
+        "general": {
+            "title": "Wal Product Type"
+        },
+        "card": {
+            "specification": "Product Type"
+        },
+        "field": {
+            "productType": "Product type",
+            "productIdFromApi": "External product ID"
+        },
+        "state": {
+            "noData": "No product type data available."
+        },
+        "text": {
+            "listHint": "Here could be a list of multiple product types."
+        },
+        "search": {
+            "placeholder": "Search by product type"
+        },
+        "filters": {
+            "productTypeFilter": {
+                "label": "Product type",
+                "placeholder": "Select product types"
+            }
+        }
+    },
+    "global": {
+        "entities": {
+            "wal_product_type": "Product type | Product types"
+        }
+    }
+}
